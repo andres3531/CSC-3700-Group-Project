@@ -22,7 +22,12 @@ function HomePage() {
     useEffect(() => {
         async function loadCompletions() {
             try {
-                const response = await fetch(`${URL}/api/completions`) //notice how this is different
+                const token = localStorage.getItem('accessToken')
+                const response = await fetch(`${URL}/api/completions` , {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                })
 
                 if (!response.ok) {
                     throw new Error("Failed to load completions")
@@ -99,10 +104,12 @@ function HomePage() {
 
         try {
             // Send a PUT request to our Express backend
+            const token = localStorage.getItem('accessToken')
             const response = await fetch(`${URL}/api/completions`, {
                 method: "PUT",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
                 },
                 // Convert the array into JSON [1, 3, 5] becomes the JSON text "[1,3,5]"
                 body: JSON.stringify(completed)

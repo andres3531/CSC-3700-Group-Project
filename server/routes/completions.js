@@ -4,12 +4,12 @@ const router = express.Router()
 const pool = require('../util/database')
 const { getCoursesWithPrereqs, replaceCompletions } = require('../util/courseData')
 
-// M3: replaced by the logged-in user's id
-const USER_ID = 1
+const authenticateToken = require('../util/authenticateToken')
 
-router.get('/completions', async (req, res) => {
+router.get('/completions', authenticateToken,async (req, res) => {
+    const userId = req.user.id //middleware that verifies JWT puts decoded info in here
     try {
-        const [rows] = await pool.query('SELECT course_id FROM completions WHERE user_id = ? ORDER BY course_id', [USER_ID])
+        const [rows] = await pool.query('SELECT course_id FROM completions WHERE user_id = ? ORDER BY course_id', [userId])
         const completed = rows.map(row => row.course_id)
         res.json(completed)
 
@@ -20,7 +20,8 @@ router.get('/completions', async (req, res) => {
 })
 
 
-router.put('/completions', async (req, res) => {
+router.put('/completions', authenticateToken,async (req, res) => {
+    const userId = req.user.id
     try {
         const courseIds = req.body
 
@@ -45,7 +46,7 @@ router.put('/completions', async (req, res) => {
             }
         }
 
-        await replaceCompletions(pool, USER_ID, courseIds)
+        await replaceCompletions(pool, userId, courseIds)
 
         res.status(200).json(courseIds)
 
