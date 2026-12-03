@@ -26,6 +26,8 @@ function HomePage() {
                 const response = await fetch(`${URL}/api/completions` , {
                     headers: {
                         Authorization: `Bearer ${token}`
+
+
                     }
                 })
 
