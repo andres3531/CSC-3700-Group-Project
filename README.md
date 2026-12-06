@@ -2,7 +2,7 @@ Aurora CS Course Scheduler\
 CSC 3700 — Advanced Web Application Development — Milestone 3\
 Authors: Andres Alvarado and Jacob Chilelli\
 Aurora University — Fall 2026\
-Overview:\
+Overview:
 
 The Aurora CS Course Scheduler allows students to track their completed computer science courses, view prerequisites, and monitor their progress through the CS Developer Track.
 
@@ -22,17 +22,18 @@ Each student can register, log in, and maintain an independent course completion
    Copy server/.env.example to server/.env. Replace the placeholder database values with the credentials provided for your own MySQL database.
    Important: Do not put a trailing / after http://localhost:5173. 
 4. Configure the Auth server
-   Copy server/.env.example to server/.env. Replace the placeholder database values with the credentials provided for your own MySQL database.
+   Copy server/.env.example to server/.env. Replace the placeholder database values with the credentials provided for your own MySQL database.\
 5.Install dependencies
    From the project root:
    npm install
    cd server
    npm install
-   The frontend and Express server have separate package.json files.
+   The frontend and Express server have separate package.json files.\
 6.Start both applications
-   Terminal 1 — backend, from inside server/:
-   npm run dev
-   Express runs at http://localhost:3000.
+
+Terminal 1 — backend, from inside server/:
+npm run dev
+Express runs at http://localhost:3000.
 
 Terminal 2 — frontend, from the project root:
 npm run dev
