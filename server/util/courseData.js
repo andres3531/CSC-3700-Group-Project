@@ -12,12 +12,11 @@ async function getCoursesWithPrereqs(pool, id) {
     return result.length > 0 ? result[0] : null
 }
 
-// Replaces this user's completions with the course ids in courseIds.
 async function replaceCompletions(pool, userId, courseIds) {
     await pool.query('DELETE FROM completions WHERE user_id = ?', [userId])
 
     if (courseIds.length > 0) {
-        const rows = courseIds.map(id => [userId, id])   // [1, 3] becomes [[1,1], [1,3]]
+        const rows = courseIds.map(id => [userId, id])
         await pool.query('INSERT INTO completions (user_id, course_id) VALUES ?', [rows])
     }
 }

@@ -31,10 +31,8 @@ function LoginPage() {
                 return
             }
 
-            // Save JWT for future protected API requests
             localStorage.setItem('accessToken', data.accessToken)
 
-            // Redirect to Course Scheduler
             navigate('/', { replace: true })
 
         } catch (err) {

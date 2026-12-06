@@ -6,7 +6,7 @@ import CourseList from "../components/CourseList.jsx";
 function HomePage() {
     const URL = import.meta.env.VITE_API_BASE_URL;
 
-    const {data, isPending, error} = useFetch(`${URL}/api/courses`); //we had to add /api here
+    const {data, isPending, error} = useFetch(`${URL}/api/courses`);
 
     const courses = Array.isArray(data) ? data : []
 
@@ -18,7 +18,6 @@ function HomePage() {
 
     const [isSaving, setIsSaving] = useState(false)
 
-    //this is for which courses user 1 has done
     useEffect(() => {
         async function loadCompletions() {
             try {
@@ -48,8 +47,8 @@ function HomePage() {
         }
 
         loadCompletions()
-    }, [URL]) //this is called after homepage renders it requests the completed courses from express
-    //express then gets the saved courses id from mysql, then response.json() turns it into js array
+    }, [URL])
+
 
 
     const [filter, setFilter] = useState("All")
@@ -96,16 +95,13 @@ function HomePage() {
 
 
     async function saveProgress() {
-        // Don't save if we haven't loaded the existing progress yet
         if (!completedLoaded) return
 
-        // Reset the previous save message and error
         setIsSaved(false)
         setSaveError("")
         setIsSaving(true)
 
         try {
-            // Send a PUT request to our Express backend
             const token = localStorage.getItem('accessToken')
             const response = await fetch(`${URL}/api/completions`, {
                 method: "PUT",
@@ -113,7 +109,6 @@ function HomePage() {
                     "Content-Type": "application/json",
                     Authorization: `Bearer ${token}`
                 },
-                // Convert the array into JSON [1, 3, 5] becomes the JSON text "[1,3,5]"
                 body: JSON.stringify(completed)
             })
 

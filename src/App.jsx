@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import LoginPage from './pages/LoginPage'
 import RequireAuth from './components/RequireAuth'
+import RegisterPage from './pages/RegisterPage'
 import './App.css'
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
                 <Route path="/" element={<RequireAuth><HomePage /></RequireAuth>}/>
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
             </Routes>
         </>
     )

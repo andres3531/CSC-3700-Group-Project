@@ -7,7 +7,7 @@ const { getCoursesWithPrereqs, replaceCompletions } = require('../util/courseDat
 const authenticateToken = require('../util/authenticateToken')
 
 router.get('/completions', authenticateToken,async (req, res) => {
-    const userId = req.user.id //middleware that verifies JWT puts decoded info in here
+    const userId = req.user.id
     try {
         const [rows] = await pool.query('SELECT course_id FROM completions WHERE user_id = ? ORDER BY course_id', [userId])
         const completed = rows.map(row => row.course_id)

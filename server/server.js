@@ -1,12 +1,12 @@
-require('dotenv').config()//this reads our .env file and loads its variables into process.env
+require('dotenv').config()
 
-const express = require('express') //importing express and cors here, express lets us create a webserver and define API endpoints
-const cors = require('cors')//cors controls which websites can make requests to our server
+const express = require('express')
+const cors = require('cors')
 
-const app = express() //this creates our Express application
+const app = express()
 
-app.use(cors({ origin: process.env.CLIENT_ORIGIN })) //allows requests from our provided URL
-app.use(express.json()) //allows Express to understand JSON sent in request bodies, everything below express.json HAS to be below it
+app.use(cors({ origin: process.env.CLIENT_ORIGIN }))
+app.use(express.json())
 const coursesRouter = require('./routes/courses')
 app.use('/api', coursesRouter)
 const completionsRouter = require('./routes/completions')
