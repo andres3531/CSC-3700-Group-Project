@@ -79,6 +79,16 @@ app.post('/login', async (req, res) => {
 })
 
 
+const path = require('path')
+
+const reactBuild = path.join(__dirname, '../dist')
+
+app.use(express.static(reactBuild))
+
+app.use((req, res) => {
+    res.sendFile(path.join(reactBuild, 'index.html'))
+})
+
 const PORT = process.env.PORT || 3001
 
 app.listen(PORT, () => {
